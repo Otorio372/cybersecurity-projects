@@ -1,0 +1,28 @@
+import nmap
+import datetime
+
+scanner = nmap.PortScanner()
+
+print("=" * 60)
+print(" ADVANCED NETWORK SCANNER (NMAP + PYTHON)")
+print("=" * 60)
+
+target = input("Enter target IP or network: ")
+
+print(f"\nStarting scan on: {target}")
+print("Time:", datetime.datetime.now())
+print("-" * 60)
+
+scanner.scan(hosts=target, arguments='-sS -sV -T4')
+
+print(f"Hosts found: {len(scanner.all_hosts())}")
+
+for host in scanner.all_hosts():
+    print("\nHost:", host)
+    print("State:", scanner[host].state())
+
+    for proto in scanner[host].all_protocols():
+        print("Protocol:", proto)
+
+        for port in scanner[host][proto].keys():
+            print("Port:", port, "State:", scanner[host][proto][port]['state'])

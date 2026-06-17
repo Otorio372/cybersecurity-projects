@@ -1,0 +1,23 @@
+import socket
+from datetime import datetime
+
+print("=" * 50)
+print(" PORT SCANNER")
+print("=" * 50)
+
+target = input("Enter target IP: ")
+
+print("Time:", datetime.now())
+
+ports = [21, 22, 23, 25, 53, 80, 443, 445, 8080]
+
+for port in ports:
+    sock = socket.socket()
+    sock.settimeout(1)
+
+    if sock.connect_ex((target, port)) == 0:
+        print("OPEN:", port)
+
+    sock.close()
+
+print("Done")
